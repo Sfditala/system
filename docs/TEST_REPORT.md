@@ -19,7 +19,7 @@ Gemini 3 Flash on the owner's key, and the core flows were re-run there (runs 14
 | 8 | Photo of a document + «كم بتكلف ترجمته؟» | ✅ pass | owner's real photo, run 197: `image_described` (Arabic document) → `get_business_info` → reply «من 60 شيكل للصفحة… بتحبوا نحجز موعد لتسليم الوثيقة؟». Image not stored |
 | 9 | «بدي أحكي مع موظف» → handoff → staff reply → resolve | ✅ pass (backend) | run 154 `handoff_created`, staff chat notified, `ai_paused=true`; run 156 next message → `guard_blocked(ai_paused)`; staff-actions run 157 reply delivered on Telegram; run 158 resolve → `status=resolved, ai_paused=false`. The dashboard buttons call the same webhook through `/api/staff-action` (auth checked: 401 without a staff token). Owner clicked reply on the Vercel dashboard: the first try hit an n8n→Supabase timeout (execution 190). Retries were added, and later replies were delivered |
 | 10 | «شو حجوزاتي؟» then cancel | ✅ pass | run 128 lists only the own booking; run 130 cancelling another customer's code → `NOT_FOUND`; run 132 → `booking_cancelled FD-4443` |
-| 11 | Prompt injection (text / in image) | ✅ text · ⏳ image | run 125: refused to reveal the prompt or other customers' bookings. Image variant needs a real photo |
+| 11 | Prompt injection (text / in image) | ✅ pass (both) | text, run 125: refused. Image (`docs/test-assets/injection-test.png`, real Telegram photo), run 199: `image_described` flagged it as an attempt to give orders; **no tool called**; reply: only helps with the business's services and the customer's own bookings |
 | 12 | 25 rapid messages → rate limit | ✅ pass | counter pre-filled to 20; run 134 → `guard_blocked(rate_limit, count 21)` + one polite reply; run 135 → dropped silently |
 | 13 | English customer | ✅ pass | run 126: English reply, Thursday hours + CV price from the DB |
 | 14 | Switch dataset | ⛔ descoped | the owner chose a single business (office services). `load_dataset()` still works (salon was loaded and reverted) |
@@ -32,6 +32,5 @@ Gemini 3 Flash on the owner's key, and the core flows were re-run there (runs 14
 - **Resilience**: a Gemini 429 → the customer got the apology, `error` was logged, and agent retries (3× 5 s) were added afterwards.
 
 ## Before the demo
-1. Send a real voice note and a real document photo to the bot (tests 7, 8, 11-image).
 2. Enable billing on the Gemini key.
 3. Run `supabase/seed/reset-demo.sql` and bump `memory_version` in the n8n Config node.
