@@ -39,7 +39,7 @@ const s = (v, n = 200) => (v === undefined || v === null) ? '' : String(v).trim(
 let args = {};
 let gate = null;
 switch (i.action) {
-  case 'check_availability': args = { service_name: s(i.service_name, 100), date: s(i.date, 10) }; break;
+  case 'check_availability': args = { service_name: s(i.service_name, 100), date: s(i.date, 10), time: s(i.time, 5) }; break;
   case 'prepare_booking': args = { service_name: s(i.service_name, 100), date: s(i.date, 10), time: s(i.time, 5), full_name: s(i.full_name, 80), phone: s(i.phone, 20), notes: s(i.notes, 300) }; break;
   case 'confirm_booking': {
     // Code-level confirmation gate: the customer's own last message must be a clear yes, with no "no / wait / change".
