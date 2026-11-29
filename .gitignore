@@ -1,0 +1,15 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.local
+# deps / build
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+# os
+.DS_Store
