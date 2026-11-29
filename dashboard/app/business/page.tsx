@@ -64,7 +64,7 @@ export default function BusinessPage() {
         </section>
       </div>
       <div className="card border-dashed p-4 text-sm text-slate-600">
-        <b>تبديل الـ dataset:</b> بمحرر SQL في Supabase نفّذ <code className="rounded bg-slate-100 px-1.5" dir="ltr">select public.load_dataset(&apos;salon&apos;);</code> (أو <code dir="ltr">office-services</code> / <code dir="ltr">clinic</code>). المساعد بيقرأ البيانات الجديدة من أول رسالة، بدون تعديل على الـ workflows.
+        <b>تعديل البيانات:</b> كل المعلومات (الخدمات، الأسعار، الساعات، الأسئلة الشائعة) موجودة بقاعدة البيانات. أي تعديل عليها بيبيّن بردود المساعد من أول رسالة، بدون تعديل على الـ workflows. لإعادة البيانات التجريبية: <code className="rounded bg-slate-100 px-1.5" dir="ltr">select public.load_dataset(&apos;office-services&apos;);</code>
       </div>
     </div>
   );
