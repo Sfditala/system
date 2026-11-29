@@ -8,3 +8,7 @@ where id = 1 and position('# Style (strict' in rules) = 0;
 -- One tool call at a time (Gemini 3 thought signatures + LangChain are fragile with parallel calls).
 update public.agent_settings set rules = replace(rules, '# Facts come only from tools', E'# Tool use\n- Call one tool at a time and wait for its result before calling the next.\n\n# Facts come only from tools')
 where id = 1 and position('# Tool use' in rules) = 0;
+
+-- Staff summaries are gender-neutral too.
+update public.agent_settings set rules = replace(rules, 'summary = 3 short Arabic lines for staff: who, what they want, what was tried.', 'summary = 3 short Arabic lines for staff: who, what they want, what was tried. Gender-neutral here too: write «العميل» + the name, never «الزبونة/الزبون».')
+where id = 1 and position('never «الزبونة' in rules) = 0;
