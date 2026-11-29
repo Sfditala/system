@@ -8,9 +8,9 @@ Decisions taken while building, with the reason. ⚠️ = please review.
 - Credentials created by the owner in n8n: *Supabase system* (service_role), *Desk staff webhook* (Header Auth), *Gemini* (API key).
 
 ## Model
-- **Gemini 3 Flash (`models/gemini-3-flash-preview`) for chat, voice and images, on the owner's key.** Tried and rejected: `gemini-2.5-flash` (closed to new keys), `gemini-3.5-flash` (timed out at 60 s), `gemini-3.8-flash` (503, overloaded), n8n AI credits (cannot publish Google Gemini media nodes). Model names live only in the main workflow's **Config** node.
+- **Models (all on the owner's Gemini key, names only in the main workflow's Config node):** agent = `models/gemini-3.5-flash-lite`, voice + images = `models/gemini-3.1-flash-lite`. History: `gemini-2.5-flash` is closed to new keys; `gemini-3.5-flash` timed out; `gemini-3.8-flash` was overloaded (503); n8n AI credits can't publish Google Gemini media nodes; `gemini-3-flash-preview` worked well but its **free tier is only 20 requests/day** and ran out during testing (a voice note then failed with 429). Splitting the two lite models also splits the free quotas.
+- ⚠️ **Enable billing on the Gemini key before the demo.** On the free tier, every model has a small daily quota, and one customer message uses 2–4 requests. With billing you can switch `gemini_chat_model` back to `models/gemini-3-flash-preview` (better quality) in Config.
 - Gemini 3 + LangChain fails on stale/parallel tool calls ("thought signature"), so: one tool call at a time (rule), the memory key has a `memory_version`, and the agent retries 3× (5 s), which also absorbs free-tier 429s.
-- ⚠️ The free Gemini tier rate-limits a fast demo (we hit 429 once). Enable billing on the key before recording.
 
 ## Booking logic (code decides)
 - All tools go through **one RPC, `run_tool`**, which runs the action and writes the pipeline event in the same transaction. The model only picks the action and its arguments; `chat_id` is injected from the Telegram trigger.
