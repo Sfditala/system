@@ -3,8 +3,8 @@
 ## Outputs
 | File | Length | Size | Notes |
 |---|---|---|---|
-| `out/ai-front-desk-demo.mp4` | 1:41 | 6.1 MB | 1920×1080, 30 fps, H.264, no audio, faststart. Closing + footer signature "// Eng.Tala Al Safadi" |
-| `out/ai-front-desk-demo-whitelabel.mp4` | 1:41 | 6.1 MB | identical edit, no name or signature anywhere |
+| `out/ai-front-desk-demo.mp4` | 1:31 | 5.7 MB | 1920×1080, 30 fps, H.264, no audio, faststart. Closing + footer signature "// Eng.Tala Al Safadi" |
+| `out/ai-front-desk-demo-whitelabel.mp4` | 1:31 | 5.7 MB | identical edit, no name or signature anywhere |
 | `out/ai-front-desk-short.mp4` | 0:35 | 3.0 MB | 1080×1350 (4:5), white-label: hook → booking → voice/handoff → image → dashboard → closing |
 | `out/ai-front-desk-proposal.pdf` | 5 pages | 0.4 MB | white-label sales deck |
 | `out/khamsat-reply.md` | — | — | Arabic reply, no links or contact details |
@@ -13,7 +13,7 @@
 chat01 inquiry · chat02 unknown question → offer staff · chat03 handoff notice + staff reply + resolve · chat04 injection image (0–3.6 s) and voice note → handoff (3.6 s→) · chat05 full booking FD-MPKD · chat06 photo of a document → price · dash01 live pipeline · dash02 booking FD-3SEB lights up + bookings page · dash03 bookings, handoffs, pipeline.
 
 ## Scenes (full version, 11)
-hook · problem · inquiry · unknown question · booking (chat + dashboard) · voice → handoff → staff reply · image · prompt injection refused · live dashboard · how we customize it (Paper) · closing.
+hook · problem · inquiry · unknown question · booking (chat + dashboard) · voice → handoff → staff reply · image · prompt injection refused · team dashboard (bookings, handoffs, pipeline) · how we customize it (Paper) · closing. The dashboard clip without a booking (dash01) was removed on request to avoid repeating «لحظياً».
 **Dropped:** "slot taken" and "any business / switch dataset" (no footage; never invented).
 Length is 1:41, under the 2:00 target, because there's ~95 s of usable footage; padding with slow cards would weaken it.
 

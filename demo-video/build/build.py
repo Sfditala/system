@@ -77,7 +77,6 @@ def full(variant):
       dict(type='clip', clip='chat03', caps=[dict(text='والمساعد بيوقف لحد ما الموظف يحل الحالة', n=6)]),
       dict(type='clip', clip='chat06', ss=4.0, caps=[dict(text='يفهم الصور: وثيقة، صورة مرجعية، لقطة شاشة', n=7)]),
       dict(type='clip', clip='chat04', to=3.6, caps=[dict(text='وما بينخدع بتعليمات مخفية داخل الصور', n=8)]),
-      dict(type='clip', clip='dash01', caps=[dict(text='كل خطوة بتظهر للفريق لحظياً', n=9)]),
       dict(type='clip', clip='dash03', caps=[dict(text='الحجوزات عند الفريق مرتبة ومحدّثة', n=9, until=5.4),
                                              dict(text='والتحويلات بتنحل من نفس اللوحة', n=9, **{'from': 5.4, 'until': 8.0}),
                                              dict(text='كل خطوة بتظهر للفريق لحظياً', n=9, **{'from': 8.0})]),
