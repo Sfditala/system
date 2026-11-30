@@ -71,7 +71,7 @@ def full(variant):
       dict(type='clip', clip='chat02', caps=[dict(text='ما بيخترع: إذا ما عرف، بيقول وبيعرض موظف', n=4)]),
       dict(type='clip', clip='chat05', caps=[dict(text='يعرض المواعيد المتاحة فعلاً', n=5, until=3.2),
                                              dict(text='يأكد قبل ما يحجز… ويعطي رمز الحجز', n=5, **{'from': 3.2})]),
-      dict(type='clip', clip='dash02', caps=[dict(text='الحجز بيظهر فوراً عند الفريق', n=5)]),
+      dict(type='clip', clip='dash02', to=6.6, caps=[dict(text='الحجز بيظهر فوراً عند الفريق', n=5)]),
       dict(type='clip', clip='chat04', ss=3.6, caps=[dict(text='يفهم الرسائل الصوتية', n=6, until=3.0),
                                                       dict(text='الحالات الحقيقية بتنتقل لموظف', n=6, **{'from': 3.0})]),
       dict(type='clip', clip='chat03', caps=[dict(text='والمساعد بيوقف لحد ما الموظف يحل الحالة', n=6)]),
@@ -92,7 +92,7 @@ def short():
       dict(type='clip', clip='chat05', caps=[dict(text='يحجز من المواعيد المتاحة فعلاً', n=2)]),
       dict(type='clip', clip='chat04', ss=3.6, caps=[dict(text='يفهم الصوت… ويحوّل لموظف', n=3)]),
       dict(type='clip', clip='chat06', ss=4.0, caps=[dict(text='ويفهم الصور', n=4)]),
-      dict(type='clip', clip='dash02', ss=2.0, caps=[dict(text='والفريق بيشوف كل شي لحظياً', n=5)]),
+      dict(type='clip', clip='dash02', ss=2.0, to=6.6, caps=[dict(text='والفريق بيشوف كل شي لحظياً', n=5)]),
       dict(type='card', card='closing', dur=3.5),
     ]
     make('white', 1080, 1350, sc, T, 'ai-front-desk-short.mp4')
