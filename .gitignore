@@ -13,3 +13,9 @@ next-env.d.ts
 .vercel/
 # os
 .DS_Store
+
+# raw demo recordings and working frames (may contain personal data)
+demo-video/raw/
+demo-video/frames/
+demo-video/qa/
+demo-video/dash.png
