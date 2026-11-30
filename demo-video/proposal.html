@@ -1,0 +1,115 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Manrope:wght@800&family=Playfair+Display:ital,wght@1,600&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0B0A0D;--ink:#121014;--ink2:#17141B;--line:#2A232B;--white:#F7F3F1;--paper:#FFFDFB;--wine:#3F0711;--deep:#7E0C20;--crimson:#B3122E;--red:#E0314F;--pink:#FF6D86;--blush:#FBE7EA;--muted:#8F878D;--green:#3DDC97}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',sans-serif}
+.page{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;padding:110px 140px}
+.stage{background:linear-gradient(115deg,var(--wine),var(--deep));color:#fff}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px)}
+.night{background:var(--night);color:var(--white)}
+.night::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 100% 0,rgba(224,49,79,.22),transparent 60%),radial-gradient(rgba(247,243,241,.07) 1px,transparent 1.4px) 0 0/28px 28px}
+.paper{background:var(--white);color:var(--ink)}
+.in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.tag{font-family:'VT323',monospace;font-size:40px;letter-spacing:2px;color:var(--pink);direction:ltr;text-align:right}
+.stage .tag{color:var(--blush)}
+h1{font-weight:700;font-size:92px;line-height:1.25;margin-top:30px}
+h2{font-weight:700;font-size:66px;line-height:1.3;margin:18px 0 40px}
+.en{font-family:'Manrope';font-weight:800;direction:ltr}
+.en i{font-family:'Playfair Display';font-style:italic;font-weight:600;color:var(--pink)}
+.lead{font-size:36px;line-height:1.7;color:inherit;opacity:.9;max-width:1350px}
+.rows{display:flex;flex-direction:column;gap:26px;margin-top:20px}
+.row{display:flex;align-items:center;gap:26px;font-size:42px;font-weight:600;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:30px 40px}
+.row .n{font-family:'VT323';font-size:52px;color:var(--red);direction:ltr}
+.pipe{display:flex;gap:18px;align-items:stretch;margin-top:30px}
+.st{flex:1;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
+.st .k{font-family:'VT323';font-size:34px;color:var(--pink);direction:ltr}
+.st .t{font-size:32px;font-weight:700;margin-top:10px}
+.st .d{font-size:24px;color:var(--muted);margin-top:8px;line-height:1.5}
+.st.last{border-color:var(--crimson);box-shadow:0 0 0 1px var(--crimson) inset}
+.arrow{align-self:center;color:var(--red);font-size:40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:34px 38px}
+.card h3{font-size:38px;font-weight:700;margin-bottom:10px}.card p{font-size:28px;color:#cfc6cb;line-height:1.6}
+.card .k{font-family:'VT323';font-size:32px;color:var(--pink);direction:ltr;text-align:right}
+.shot{position:absolute;left:0;bottom:170px;width:700px;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pcard{background:var(--paper);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink);border-radius:18px;padding:34px 40px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}
+.steps .num{font-family:'VT323';font-size:80px;color:var(--crimson);direction:ltr;text-align:right;line-height:1}
+.steps .t{font-size:34px;font-weight:700;margin-top:12px;line-height:1.45}
+.custom{margin-top:44px;font-size:30px;line-height:1.8;color:#3a3236}
+.custom b{color:var(--deep)}
+.offer{margin-top:30px;display:flex;flex-direction:column;gap:22px;font-size:40px;line-height:1.6}
+.offer .ok{color:var(--blush)}
+.small{font-size:26px;opacity:.75;margin-top:auto}
+.foot{position:absolute;left:140px;right:140px;bottom:56px;display:flex;align-items:center;gap:24px;z-index:2}
+.bar{flex:1;height:3px;background:rgba(255,255,255,.15);position:relative;direction:ltr}
+.paper .bar{background:rgba(18,16,20,.15)}
+.bar span{position:absolute;left:0;top:0;height:3px;background:var(--red)}
+.bar span::after{content:"";position:absolute;right:-7px;top:-6px;width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.cnt{font-family:'VT323';font-size:38px;direction:ltr;opacity:.85}
+.demo{font-family:'VT323';font-size:30px;direction:ltr;opacity:.6}
+</style></head><body>
+
+<section class="page stage"><div class="in">
+  <div class="tag">&gt; AI FRONT DESK</div>
+  <h1>عملاؤك بيسألوا… وبيحجزوا…<br>حتى لما فريقك مش موجود</h1>
+  <div class="rows" style="margin-top:50px;max-width:1300px">
+    <div class="row" style="background:rgba(11,10,13,.35);border-color:rgba(255,255,255,.12)"><span class="n">01</span>رسائل متكررة بتاخد وقت الفريق</div>
+    <div class="row" style="background:rgba(11,10,13,.35);border-color:rgba(255,255,255,.12)"><span class="n">02</span>مواعيد بتضيع لأن الرد تأخر</div>
+    <div class="row" style="background:rgba(11,10,13,.35);border-color:rgba(255,255,255,.12)"><span class="n">03</span>حالات مهمة ما بتوصل للشخص الصح</div>
+  </div>
+</div><div class="foot"><span class="demo">Demo · sample data</span><div class="bar"><span style="width:20%"></span></div><span class="cnt">01/05</span></div></section>
+
+<section class="page night"><div class="in">
+  <div class="tag">&gt; HOW IT WORKS</div>
+  <h2>موظف استقبال ذكي على تيليجرام: <span style="color:var(--pink)">الذكاء يفهم، والنظام يقرر</span></h2>
+  <div class="pipe">
+    <div class="st"><div class="k">&gt; 01</div><div class="t">استلام الرسالة</div><div class="d">نص، صوت أو صورة</div></div><div class="arrow">←</div>
+    <div class="st"><div class="k">&gt; 02</div><div class="t">فهم الطلب</div><div class="d">تفريغ الصوت ووصف الصورة</div></div><div class="arrow">←</div>
+    <div class="st"><div class="k">&gt; 03</div><div class="t">معلومات النشاط</div><div class="d">من بيانات النشاط فقط</div></div><div class="arrow">←</div>
+    <div class="st"><div class="k">&gt; 04</div><div class="t">المواعيد المتاحة</div><div class="d">محسوبة من النظام فعلياً</div></div><div class="arrow">←</div>
+    <div class="st"><div class="k">&gt; 05</div><div class="t">التأكيد</div><div class="d">ملخص ثم «نأكد؟»</div></div><div class="arrow">←</div>
+    <div class="st last"><div class="k">&gt; 06</div><div class="t">حجز + إشعار الفريق</div><div class="d">رمز حجز وتحديث لحظي</div></div>
+  </div>
+  <p class="lead" style="margin-top:60px">المواعيد، منع الحجز المزدوج، رموز الحجز والصلاحيات كلها محسومة بقاعدة البيانات والكود، مش بالذكاء الاصطناعي. ما بيخترع سعر ولا موعد ولا حجز.</p>
+</div><div class="foot"><span class="demo">Demo · sample data</span><div class="bar"><span style="width:40%"></span></div><span class="cnt">02/05</span></div></section>
+
+<section class="page night"><div class="in">
+  <div class="tag">&gt; CHANNELS + TEAM</div>
+  <h2>كل أشكال الرسائل… والفريق دائماً بالصورة</h2>
+  <div class="grid" style="width:820px;margin-right:0">
+    <div class="card"><div class="k">TEXT</div><h3>رسائل نصية</h3><p>بلهجة العميل، عربي أو إنجليزي</p></div>
+    <div class="card"><div class="k">VOICE</div><h3>رسائل صوتية</h3><p>بتتحول لنص وبتنفّذ نفس القواعد</p></div>
+    <div class="card"><div class="k">IMAGE</div><h3>صور</h3><p>وثيقة، صورة مرجعية، لقطة شاشة، والصورة ما بتنحفظ</p></div>
+    <div class="card"><div class="k">HANDOFF</div><h3>تحويل لموظف</h3><p>تذكرة وإشعار فوري، والمساعد بيوقف لحد ما الموظف يحل الحالة</p></div>
+  </div>
+  <img class="shot" src="dash.png">
+  <div style="position:absolute;left:0;bottom:120px;width:700px;text-align:center;font-size:26px;color:var(--muted)">لوحة تحكم لحظية للفريق</div>
+</div><div class="foot"><span class="demo">Demo · sample data</span><div class="bar"><span style="width:60%"></span></div><span class="cnt">03/05</span></div></section>
+
+<section class="page paper"><div class="in">
+  <div class="tag" style="color:var(--crimson)">&gt; TAILORED PER CLIENT</div>
+  <h2>نفس النظام… مخصص لكل نشاط</h2>
+  <div class="steps">
+    <div class="pcard"><div class="num">01</div><div class="t">نفهم نشاط العميل</div></div>
+    <div class="pcard"><div class="num">02</div><div class="t">نضيف معلوماته وخدماته ومواعيده</div></div>
+    <div class="pcard"><div class="num">03</div><div class="t">نربطه بقنواته وأنظمته</div></div>
+    <div class="pcard"><div class="num">04</div><div class="t">نختبر ونسلّم مع دعم</div></div>
+  </div>
+  <p class="custom">يتخصص لكل عميل: <b>الخدمات والأسعار</b> · <b>ساعات العمل والاستراحات</b> · <b>سياسات الحجز والإلغاء</b> · <b>الأسئلة الشائعة</b> · <b>أسلوب الرد واللهجة</b> · <b>متى يتحول لموظف</b><br>
+  ويناسب: مكاتب الخدمات، العيادات، الصالونات، مراكز التدريب.</p>
+</div><div class="foot" style="color:var(--ink)"><span class="demo">Demo · sample data</span><div class="bar"><span style="width:80%"></span></div><span class="cnt">04/05</span></div></section>
+
+<section class="page stage"><div class="in">
+  <div class="tag">&gt; PILOT OFFER</div>
+  <h1>نبدأ بعميل واحد</h1>
+  <div class="offer">
+    <div>• تجربة (Pilot) مع أول عميل بسعر تجريبي</div>
+    <div>• قيمة التجربة <span class="ok">تُخصم</span> من المشروع الكامل عند الاستمرار</div>
+    <div>• الأسعار النهائية بعد مكالمة قصيرة لفهم احتياج العميل</div>
+  </div>
+  <div class="small" style="font-size:30px">جاهز يتخصص لعملائك · Demo · sample data</div>
+</div><div class="foot"><span class="demo">&gt; AI FRONT DESK</span><div class="bar"><span style="width:100%"></span></div><span class="cnt">05/05</span></div></section>
+</body></html>
