@@ -8,6 +8,10 @@ def sh(c): subprocess.run(c, shell=True, check=True)
 CLIPS = {
  'chat01': dict(crop='720:791:0:105', speed=1.25),
  'chat02': dict(crop='720:791:0:105', speed=1.25),
+ 'chat03': dict(crop='720:791:0:105', speed=1.3),
+ 'chat04': dict(crop='720:791:0:105', speed=1.2),
+ 'chat05': dict(crop='720:791:0:105', speed=1.3),
+ 'chat06': dict(crop='720:791:0:105', speed=1.2),
  'dash01': dict(crop='1252:950:0:130', speed=1.6),
  'dash02': dict(crop='1252:950:0:130', speed=1.15),
  'dash03': dict(crop='848:644:0:88', speed=1.0, blur=[(230,237,260,120,0,5.4),(650,204,165,30,5.4,8.0),(520,252,285,80,5.4,8.0)]),
@@ -43,12 +47,13 @@ def make(variant, W, H, scenes, total, outname):
         for k, (bx, by, bw, bh, t0, t1) in enumerate(c.get('blur', [])):
             chain += f";[{last}]split[m{k}][n{k}];[n{k}]crop={bw}:{bh}:{bx}:{by},boxblur=luma_radius={min(14,bh//2-1)}:luma_power=2:chroma_radius={min(7,bh//4-1)}:chroma_power=2[b{k}];[m{k}][b{k}]overlay={bx}:{by}:enable='between(t,{t0},{t1})'[c{k+1}]"; last = f"c{k+1}"
         chain += f";[{last}]setpts=PTS/{sp},fps=30,scale={vw}:{vh}:flags=lanczos[v];[1:v][v]overlay={x}:{y}[o0]"
-        inputs = f"-i {RAW}/{s['clip']}.mp4 -loop 1 -i {A}/bg.png"; last = 'o0'
+        src = f"{RAW}/clean/{s['clip']}.mp4" if os.path.exists(f"{RAW}/clean/{s['clip']}.mp4") else f"{RAW}/{s['clip']}.mp4"
+        inputs = f"-i {src} -loop 1 -i {A}/bg.png"; last = 'o0'
         for j, cp in enumerate(s.get('caps', [])):
             inputs += f" -loop 1 -i {A}/{cp['png']}.png"
             st, en = cp.get('from', 0), cp.get('until', 999)
             chain += f";[{last}][{j+2}:v]overlay=0:0:enable='between(t,{st},{en})'[o{j+1}]"; last = f"o{j+1}"
-        dur = ((to if to else float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f"{RAW}/{s['clip']}.mp4"]).decode())) - ss) / sp
+        dur = ((to if to else float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src]).decode())) - ss) / sp
         chain += f";[{last}]format=yuv420p,fade=t=in:st=0:d=0.25,fade=t=out:st={dur-0.25:.2f}:d=0.25[out]"
         trim = f"-ss {ss}" + (f" -to {to}" if to else "")
         sh(f"ffmpeg -v error -y {trim} {inputs.replace('-i '+RAW, '-i '+RAW, 1)} -filter_complex \"{chain}\" -map [out] -t {dur:.2f} -r 30 -c:v libx264 -crf 20 -preset medium -an {seg}")
@@ -58,17 +63,24 @@ def make(variant, W, H, scenes, total, outname):
     print(outname, d, os.path.getsize(f"{OUT}/{outname}") // 1024, 'KB')
 
 def full(variant):
-    T = 9
+    T = 11
     sc = [
       dict(type='card', card='hook', dur=4.5),
       dict(type='card', card='problem', dur=5),
       dict(type='clip', clip='chat01', caps=[dict(text='يجاوب من معلومات النشاط فقط', n=3)]),
       dict(type='clip', clip='chat02', caps=[dict(text='ما بيخترع: إذا ما عرف، بيقول وبيعرض موظف', n=4)]),
-      dict(type='clip', clip='dash01', caps=[dict(text='كل خطوة بتظهر للفريق لحظياً', n=5)]),
-      dict(type='clip', clip='dash02', caps=[dict(text='يأكد قبل ما يحجز… والحجز بيظهر فوراً عند الفريق', n=6)]),
-      dict(type='clip', clip='dash03', caps=[dict(text='الحجوزات عند الفريق مرتبة ومحدّثة', n=7, until=5.4),
-                                             dict(text='الحالات الحقيقية بتنتقل لموظف، والمساعد بيوقف لحد ما تنحل', n=7, **{'from': 5.4, 'until': 8.0}),
-                                             dict(text='كل خطوة بتظهر للفريق لحظياً', n=7, **{'from': 8.0})]),
+      dict(type='clip', clip='chat05', caps=[dict(text='يعرض المواعيد المتاحة فعلاً', n=5, until=3.2),
+                                             dict(text='يأكد قبل ما يحجز… ويعطي رمز الحجز', n=5, **{'from': 3.2})]),
+      dict(type='clip', clip='dash02', caps=[dict(text='الحجز بيظهر فوراً عند الفريق', n=5)]),
+      dict(type='clip', clip='chat04', ss=3.6, caps=[dict(text='يفهم الرسائل الصوتية', n=6, until=3.0),
+                                                      dict(text='الحالات الحقيقية بتنتقل لموظف', n=6, **{'from': 3.0})]),
+      dict(type='clip', clip='chat03', caps=[dict(text='والمساعد بيوقف لحد ما الموظف يحل الحالة', n=6)]),
+      dict(type='clip', clip='chat06', ss=4.0, caps=[dict(text='يفهم الصور: وثيقة، صورة مرجعية، لقطة شاشة', n=7)]),
+      dict(type='clip', clip='chat04', to=3.6, caps=[dict(text='وما بينخدع بتعليمات مخفية داخل الصور', n=8)]),
+      dict(type='clip', clip='dash01', caps=[dict(text='كل خطوة بتظهر للفريق لحظياً', n=9)]),
+      dict(type='clip', clip='dash03', caps=[dict(text='الحجوزات عند الفريق مرتبة ومحدّثة', n=9, until=5.4),
+                                             dict(text='والتحويلات بتنحل من نفس اللوحة', n=9, **{'from': 5.4, 'until': 8.0}),
+                                             dict(text='كل خطوة بتظهر للفريق لحظياً', n=9, **{'from': 8.0})]),
       dict(type='card', card='custom', dur=6),
       dict(type='card', card='closing', dur=5),
     ]
@@ -78,10 +90,10 @@ def short():
     T = 6
     sc = [
       dict(type='card', card='hook', dur=3.5),
-      dict(type='clip', clip='chat01', caps=[dict(text='يجاوب من معلومات النشاط فقط', n=2)]),
-      dict(type='clip', clip='chat02', caps=[dict(text='إذا ما عرف، بيقول وبيعرض موظف', n=3)]),
-      dict(type='clip', clip='dash02', caps=[dict(text='الحجز بيظهر فوراً عند الفريق', n=4)]),
-      dict(type='clip', clip='dash03', ss=5.0, to=8.4, caps=[dict(text='الحالات الحقيقية بتنتقل لموظف', n=5)]),
+      dict(type='clip', clip='chat05', caps=[dict(text='يحجز من المواعيد المتاحة فعلاً', n=2)]),
+      dict(type='clip', clip='chat04', ss=3.6, caps=[dict(text='يفهم الصوت… ويحوّل لموظف', n=3)]),
+      dict(type='clip', clip='chat06', ss=4.0, caps=[dict(text='ويفهم الصور', n=4)]),
+      dict(type='clip', clip='dash02', ss=2.0, caps=[dict(text='والفريق بيشوف كل شي لحظياً', n=5)]),
       dict(type='card', card='closing', dur=3.5),
     ]
     make('white', 1080, 1350, sc, T, 'ai-front-desk-short.mp4')
