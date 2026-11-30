@@ -43,7 +43,7 @@ steps = ''.join(f'<div style="background:#FFFDFB;border:{3*S}px solid #121014;bo
 cols = 4 if W >= H else 2
 add('custom', page('paper', f'<div class="vt tag" style="color:#B3122E">&gt; HOW WE CUSTOMIZE IT</div><h1 style="font-size:{70*S}px">نفس النظام… لأي نشاط</h1><div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:{26*S}px;margin-top:{36*S}px">{steps}</div><div style="margin-top:{36*S}px;font-size:{32*S}px;color:#3a3236">مكاتب خدمات · عيادات · صالونات · مراكز تدريب</div>', TOTAL - 1))
 sigline = f'<div class="vt" style="font-size:{40*S}px;margin-top:{30*S}px;opacity:.9">{SIGN}</div>' if SIGN else ''
-add('closing', page('stage', f'<div class="vt tag">&gt; AI FRONT DESK</div><h1>جاهز يتخصص لعملائك</h1><div class="vt" style="font-size:{34*S}px;margin-top:{20*S}px;opacity:.75">Demo · sample data</div>{sigline}', TOTAL))
+add('closing', page('stage', f'<div class="vt tag">&gt; AI FRONT DESK</div><h1>نبنيه لعملائك…{'<br>' if W < H else ' '}تحت اسمك</h1><div style="font-size:{40*S}px;font-weight:600;margin-top:{22*S}px;color:#FBE7EA;line-height:1.6">نخصّصه لكل عميل ونطوّره معك{'<br>' if W < H else ' · '}ابدأ بتجربة مع أول عميل</div><div class="vt" style="font-size:{34*S}px;margin-top:{20*S}px;opacity:.75">Demo · sample data</div>{sigline}', TOTAL))
 
 # caption overlays (transparent): bottom-third Ink bar + small demo tag + footer
 def cap(name, text, n):
