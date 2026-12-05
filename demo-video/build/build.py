@@ -62,8 +62,8 @@ def make(variant, W, H, scenes, total, outname):
     d = subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f"{OUT}/{outname}"]).decode().strip()
     print(outname, d, os.path.getsize(f"{OUT}/{outname}") // 1024, 'KB')
 
-def full(variant):
-    T = 11
+def full(variant, closing=True):
+    T = 11 if closing else 10
     sc = [
       dict(type='card', card='hook', dur=4.5),
       dict(type='card', card='problem', dur=5),
@@ -83,6 +83,9 @@ def full(variant):
       dict(type='card', card='custom', dur=6),
       dict(type='card', card='closing', dur=5),
     ]
+    if not closing:   # portfolio version (Mostaql): no call-to-action slide
+        os.environ['FD_NO_CLOSING'] = '1'
+        make(variant, 1920, 1080, sc[:-1], T, 'ai-front-desk-demo-mostaql.mp4'); del os.environ['FD_NO_CLOSING']; return
     make(variant, 1920, 1080, sc, T, 'ai-front-desk-demo.mp4' if variant == 'brand' else 'ai-front-desk-demo-whitelabel.mp4')
 
 def short():
@@ -101,3 +104,4 @@ which = sys.argv[1] if len(sys.argv) > 1 else 'all'
 if which in ('white', 'all'): full('white')
 if which in ('brand', 'all'): full('brand')
 if which in ('short', 'all'): short()
+if which == 'mostaql': full('brand', closing=False)

@@ -5,6 +5,7 @@
 |---|---|---|---|
 | `out/ai-front-desk-demo.mp4` | 1:28 | 5.6 MB | 1920×1080, 30 fps, H.264, no audio, faststart. Closing + footer signature "// Eng.Tala Al Safadi" |
 | `out/ai-front-desk-demo-whitelabel.mp4` | 1:28 | 5.6 MB | identical edit, no name or signature anywhere |
+| `out/ai-front-desk-demo-mostaql.mp4` | 1:23 | 5.2 MB | portfolio (Mostaql): branded edit without the call-to-action closing slide, counter 10/10 |
 | `out/ai-front-desk-short.mp4` | 0:32 | 3.0 MB | 1080×1350 (4:5), white-label: hook → booking → voice/handoff → image → dashboard → closing |
 | `out/ai-front-desk-proposal.pdf` | 5 pages | 0.4 MB | white-label sales deck |
 | `out/khamsat-reply.md` | — | — | Arabic reply, no links or contact details |
